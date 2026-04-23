@@ -1,1 +1,315 @@
 @import "tailwindcss";
+
+/* ===== DESIGN SYSTEM: Cyber Dark Theme ===== */
+@theme {
+  /* --- Core Colors (HSL) --- */
+  --color-cyber-bg: hsl(220, 20%, 4%);
+  --color-cyber-surface: hsl(220, 18%, 8%);
+  --color-cyber-border: hsl(220, 15%, 15%);
+
+  --color-cyber-cyan: hsl(185, 100%, 50%);
+  --color-cyber-cyan-dim: hsl(185, 80%, 30%);
+  --color-cyber-cyan-glow: hsl(185, 100%, 60%);
+
+  --color-cyber-purple: hsl(270, 80%, 60%);
+  --color-cyber-purple-dim: hsl(270, 60%, 25%);
+
+  --color-cyber-text: hsl(210, 20%, 92%);
+  --color-cyber-text-muted: hsl(210, 15%, 55%);
+  --color-cyber-text-dim: hsl(210, 10%, 35%);
+
+  /* --- Typography Scale --- */
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* --- Spacing --- */
+  --spacing-section: 6rem;
+
+  /* --- Animation Durations --- */
+  --duration-fast: 200ms;
+  --duration-normal: 400ms;
+  --duration-slow: 800ms;
+
+  /* --- Glow Effects --- */
+  --shadow-glow-sm: 0 0 15px hsla(185, 100%, 50%, 0.15);
+  --shadow-glow-md: 0 0 30px hsla(185, 100%, 50%, 0.2);
+  --shadow-glow-lg: 0 0 60px hsla(185, 100%, 50%, 0.25);
+  --shadow-glow-purple: 0 0 40px hsla(270, 80%, 60%, 0.2);
+}
+
+/* ===== BASE STYLES ===== */
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-cyber-cyan-dim) var(--color-cyber-bg);
+}
+
+body {
+  background-color: var(--color-cyber-bg);
+  color: var(--color-cyber-text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar for webkit */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cyber-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-cyber-cyan-dim);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-cyber-cyan);
+}
+
+/* ===== SELECTION ===== */
+::selection {
+  background: hsla(185, 100%, 50%, 0.3);
+  color: white;
+}
+
+/* ===== UTILITY CLASSES ===== */
+
+/* Glassmorphism panel */
+.glass-panel {
+  background: hsla(220, 18%, 8%, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid hsla(185, 100%, 50%, 0.1);
+  border-radius: 16px;
+}
+
+/* Text glow effect */
+.text-glow {
+  text-shadow:
+    0 0 10px hsla(185, 100%, 50%, 0.5),
+    0 0 40px hsla(185, 100%, 50%, 0.2);
+}
+
+/* Cyber line divider */
+.cyber-line {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--color-cyber-cyan-dim) 20%,
+    var(--color-cyber-cyan) 50%,
+    var(--color-cyber-cyan-dim) 80%,
+    transparent 100%
+  );
+  opacity: 0.4;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px hsla(185, 100%, 50%, 0.1),
+                0 0 60px hsla(185, 100%, 50%, 0.05);
+  }
+  50% {
+    box-shadow: 0 0 30px hsla(185, 100%, 50%, 0.25),
+                0 0 80px hsla(185, 100%, 50%, 0.1);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scan-line {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+/* Section reveal animation class */
+.section-hidden {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity var(--duration-slow) ease-out,
+              transform var(--duration-slow) ease-out;
+}
+
+.section-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== CUSTOM CURSOR ===== */
+body {
+  cursor: none;
+}
+
+#cursor-dot {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background: var(--color-cyber-cyan);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s, background 0.2s;
+  box-shadow: 0 0 10px var(--color-cyber-cyan);
+}
+
+#cursor-ring {
+  position: fixed;
+  width: 32px;
+  height: 32px;
+  border: 1px solid hsla(185, 100%, 50%, 0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s, border-color 0.3s;
+  will-change: transform;
+}
+
+body.hovering #cursor-ring {
+  width: 48px;
+  height: 48px;
+  border-color: var(--color-cyber-cyan);
+}
+
+body.clicking #cursor-dot {
+  transform: translate(-50%, -50%) scale(2);
+}
+
+/* ===== GLITCH TITLE ===== */
+@keyframes glitch1 {
+  0%, 90%, 100% { transform: none; opacity: 0; }
+  91% { transform: translate(-2px, 1px); opacity: 0.7; }
+  93% { transform: translate(2px, -1px); opacity: 0.7; }
+  95% { transform: none; opacity: 0; }
+  97% { transform: translate(-1px, 2px); opacity: 0.5; }
+}
+
+@keyframes glitch2 {
+  0%, 90%, 100% { transform: none; opacity: 0; }
+  92% { transform: translate(2px, -1px); opacity: 0.6; }
+  94% { transform: translate(-2px, 1px); opacity: 0.6; }
+  96% { transform: none; opacity: 0; }
+}
+
+.glitch-accent {
+  position: relative;
+}
+
+.glitch-accent::before,
+.glitch-accent::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  text-align: center;
+}
+
+.glitch-accent::before {
+  color: var(--color-cyber-purple);
+  animation: glitch1 4s infinite;
+  clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+}
+
+.glitch-accent::after {
+  color: var(--color-cyber-cyan);
+  animation: glitch2 4s infinite;
+  clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+}
+
+/* ===== PROFILE ANIMATIONS ===== */
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes scan-profile {
+  0% { top: -10px; opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  99% { top: 170px; opacity: 0; }
+  100% { top: -10px; opacity: 0; }
+}
+
+.profile-scan::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(transparent, hsla(185, 100%, 50%, 0.4), transparent);
+  animation: scan-profile 3s ease-in-out infinite;
+}
+
+/* ===== NAV DOTS ===== */
+.nav-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-cyber-text-dim);
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+  border: none;
+  padding: 0;
+  display: block;
+}
+
+.nav-dot.active {
+  background: var(--color-cyber-cyan);
+  box-shadow: 0 0 8px var(--color-cyber-cyan);
+  height: 16px;
+  border-radius: 3px;
+}
+
+.nav-dot:hover {
+  background: var(--color-cyber-cyan);
+}
+
+/* ===== SKILL CHIP HOVER ===== */
+.skill-chip:hover {
+  border-color: var(--color-cyber-cyan) !important;
+  color: var(--color-cyber-cyan) !important;
+  box-shadow: 0 0 12px hsla(185, 100%, 50%, 0.15);
+}
+
+/* ===== PROJECT CARD HOVER ===== */
+.project-card:hover {
+  border-color: hsla(185, 100%, 50%, 0.3);
+  box-shadow: 0 0 40px hsla(185, 100%, 50%, 0.08);
+}
+
+/* ===== FLOAT ANIMATION ===== */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* ===== BLINK CURSOR ===== */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}

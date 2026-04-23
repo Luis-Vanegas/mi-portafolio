@@ -36,6 +36,12 @@ yarn-error.log*
 # vercel
 .vercel
 
+# AI tools & local config
+.claude/
+.agent/
+.atl/
+openspec/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
